@@ -389,8 +389,8 @@ void AddNewProduct()
 		{
 			system("cls");
 			std::wcout << L"Введите название нового товара или \"exit\"для выхода";
-			Getline(chooseName);
-			if (chooseName == L"Exit" || chooseName == L"exit")
+			Getline(chooseCount);
+			if (chooseCount == L"Exit" || chooseCount == L"exit")
 			{
 				std::wcout << L"Отмена добавления нового товара\n\n";
 				Sleep(1500);
@@ -417,8 +417,8 @@ void AddNewProduct()
 		{
 			system("cls");
 			std::wcout << L"Введите цену нового товара или exit для выхода";
-			Getline(chooseName);
-			if (chooseName == L"Exit" || chooseName == L"exit")
+			Getline(choosePrice);
+			if (choosePrice == L"Exit" || choosePrice == L"exit")
 			{
 				std::wcout << L"Отмена добавления нового товара\n\n";
 				Sleep(1500);
@@ -476,3 +476,174 @@ void AddNewProduct()
 }
 
 
+void ChangeProductName()
+{
+	std::wstring chooseName, chooseID, choose;
+	int id = 0;
+	while (true)
+	{
+		system("cls");
+
+		ShowStorage(4);
+
+		std::wcout << L"Введите название ID товара или\"exit\" для выхода: ";
+		Getline(chooseID);
+		if (chooseID == L"exit" || chooseID == L"Exit")
+		{
+			std::wcout << L"Отмена добавления нового товара\n\n";
+			Sleep(1500);
+			return;
+		}
+
+
+		if (IsNumber(chooseID))
+		{
+			id = std::stoi(chooseID) - 1;
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+
+		}
+		else
+		{
+			std::wcout << L"Введите новове название для товара\n";
+			Getline(chooseName);
+			if (chooseName.size() < 3 || chooseName.size() > 40)
+			{
+				std::wcout << L"Ошибка длины названия товара\n";
+				std::wcout << L"Допустимое значение от 3 до 40 символов\n";
+				std::wcout << L"Клд-во символов в названии вашего нового товара: \n"
+					<< chooseName.size() << L"\n\n";
+				Sleep(1600);
+				continue;
+			}
+			if (!IsNotSave(chooseName, nameArr, sizeSt))
+			{
+				std::wcout << L"Данный товар уже есть на складе\n\n";
+			}
+			else
+			{
+				while (true)
+				{
+					std::wcout << nameArr[id] << L"-----> " << chooseName << L"\n\n";
+					std::wcout << L"Подвердите\n1 - Да\n2 - Нет\n\nВвод: ";
+					Getline(choose);
+					if (choose == L"1")
+					{
+						std::wcout << L"Успешное изменение цены\n\n";
+						nameArr[id] = chooseName;
+						// :) 17 ноября 17:43
+						Sleep(1500);
+						break;
+					}
+					else if (choose == L"2")
+					{
+						std::wcout << L"Отмена изменения название " << nameArr[id] << L"\n";
+						Sleep(1500);
+						break;
+					}
+					else
+					{
+						Err();
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+
+
+
+
+
+	}
+
+
+
+
+
+
+	//{
+	//system("cls");
+
+	//std::wcout << L"Введите название нового товара или\"exit\" для выхода: ";
+	//Getline(chooseName);
+	//if (chooseName == L"exit" || chooseName == L"Exit")
+	//{
+	//	std::wcout << L"Отмена добавления нового товара\n\n";
+	//	Sleep(1500);
+	//	return;
+	//}
+}
+
+void DeteleProduct()
+{
+	int id = 0;
+	std::wstring chooseId, pass;
+	while (true)
+	{
+		system("cls");
+		ShowStorage(4);
+
+		std::wcout << L"Введите название нового товара иди \"exit\" для выхода\n";
+		Getline(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Отмена добавления нового товара\n\n";
+			Sleep(1500);
+			return;
+		}
+
+		if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId) - 1;
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Подтвердите удаление товара." << nameArr[id] << L"Введите пароль Супер-Админа ";
+				Getline(pass);
+				if (pass == passArr[0])
+				{
+					std::wcout << L"Удаление товара";
+					for (size_t i = 0; i < 3; i++)
+					{
+						Sleep(650);
+						std::wcout << L".";
+					}
+					Sleep(650);
+					currentStorageSize -= countArr[id];
+
+					ArrDeleteByIndex(idArr, sizeSt, id);
+					ArrDeleteByIndex(nameArr, sizeSt, id);
+					ArrDeleteByIndex(countArr, sizeSt, id);
+					ArrDeleteByIndex(priceArr, sizeSt, id);
+					sizeSt--;
+					for (size_t i = id; id < sizeSt; id++)
+					{
+						idArr[i] = i + 1;
+					}
+					continue;
+				}
+
+				else
+				{
+					Err();
+				}
+			}
+		}
+	}
+}
+
+void ChangeStorageLimits()
+{
+// в процессе разработки
+}

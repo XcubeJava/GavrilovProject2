@@ -1,7 +1,11 @@
+
+#define NOMINMAX
+#include "Storage.hpp"
 #include "Autorization.hpp"
 #include <io.h>	
 #include <fcntl.h>
-#include "Storage.hpp"
+
+
 
 int main()
 {
@@ -22,5 +26,5 @@ int main()
 	}
 
 
-	return 0;
+	return;
 }

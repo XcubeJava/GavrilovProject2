@@ -1,7 +1,8 @@
 #ifndef _STORAGE_HPP_
 #define _STORAGE_HPP_
 
-#include "ServiceFunctions.hpp"
+
+#include "Autorization.hpp"
 
 extern size_t sizeSt;
 extern size_t* idArr;
@@ -21,4 +22,9 @@ void RemoveProduct();
 void ChangePrice();
 
 void ChangeStorage();
+void AddNewProduct();
+void ChangeProductName();
+void DeleteProduct();
+void ChangeStorageLimits();
+
 #endif // !_AUTORIZATION_HPP

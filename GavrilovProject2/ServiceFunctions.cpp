@@ -39,3 +39,4 @@ bool IsNotSave(std::wstring& chooseName, std::wstring* NameArr, size_t NameArrSi
 	return true;
 }
 
+

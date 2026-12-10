@@ -1,0 +1,8 @@
+/* Visual Studio Settings File */
+{
+  "environment.visualExperience.titleCaseMenus": false,
+  "environment.visualExperience.enableThemeAgnosticFonts": false,
+  "environment.visualExperience.colorTheme": "dark",
+  "languages.defaults.general.virtualSpace": false,
+  "languages.defaults.general.wordWrap": false
+}

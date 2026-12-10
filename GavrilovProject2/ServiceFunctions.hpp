@@ -4,6 +4,7 @@
 #include <iostream>
 #include <iomanip>
 #include <Windows.h>
+#include <cwctype>
 
 void Getline(std::wstring& str);
 
@@ -25,7 +26,7 @@ inline void Err()
 bool IsNumber(const std::wstring& str);
 bool IsNotSave(std::wstring& chooseName, std::wstring* NameArr, size_t NameArrSize);
 
-template <typename ArrType>
+template <class ArrType>
 void ArrPushBack(ArrType*& arr,size_t size)
 {
 	size++;
@@ -34,8 +35,26 @@ void ArrPushBack(ArrType*& arr,size_t size)
 	{
 		temp[i] = arr[i];
 	}
-	std::swap(temp, arr)
-	delete[]temp;/
+	std::swap(temp, arr);
+	delete[]temp;
+}
+template <class ArrType>
+void ArrDeleteByIndex(ArrType*& arr, size_t size, size_t index)
+{
+	size--;
+	ArrType* temp = new ArrType[size];
+
+	for (size_t i = 0, j=0; i < size; i++, j++)
+	{
+		if (j == index)
+		{
+			j++;
+		}
+		temp[i] = arr[j];
+	}
+	std::swap(temp, arr);
+	delete[]temp;
 }
 
-#endif // !_ServiceFunctions_HPP
+
+#endif // !_ServiceFunctions_HPP_
