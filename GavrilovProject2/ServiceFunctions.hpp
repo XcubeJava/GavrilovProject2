@@ -1,10 +1,11 @@
-#ifndef _ServiceFunctions_HPP_
-#define _ServiceFunctions_HPP_
+#ifndef _SERVICEFUNCTIONS_HPP_
+#define _SERVICEFUNCTIONS_HPP_
 #include <string>
 #include <iostream>
 #include <iomanip>
 #include <Windows.h>
 #include <cwctype>
+#include <utility>
 
 void Getline(std::wstring& str);
 
@@ -19,15 +20,16 @@ void FillArray(Arrtype* dynamiArr, Arrtype* staticArr, size_t commonSize)
 
 inline void Err()
 {
-	std::wcout << L"Некоректный ввод";
+	std::wcout << L"Некорректный ввод\n\n";
 	Sleep(1500);
 }
 
 bool IsNumber(const std::wstring& str);
-bool IsNotSave(std::wstring& chooseName, std::wstring* NameArr, size_t NameArrSize);
+bool IsNotSame(const std::wstring& chooseName, std::wstring* NameArr, size_t NameArrSize);
+int IsNotSame(const int& id, size_t* idArrCheck, size_t idArrCheckSize);
 
 template <class ArrType>
-void ArrPushBack(ArrType*& arr,size_t size)
+void ArrPushBack(ArrType*& arr, size_t size)
 {
 	size++;
 	ArrType* temp = new ArrType[size];
@@ -44,7 +46,7 @@ void ArrDeleteByIndex(ArrType*& arr, size_t size, size_t index)
 	size--;
 	ArrType* temp = new ArrType[size];
 
-	for (size_t i = 0, j=0; i < size; i++, j++)
+	for (size_t i = 0, j = 0; i < size; i++, j++)
 	{
 		if (j == index)
 		{
@@ -56,5 +58,4 @@ void ArrDeleteByIndex(ArrType*& arr, size_t size, size_t index)
 	delete[]temp;
 }
 
-
-#endif // !_ServiceFunctions_HPP_
+#endif // !_SERVICEFUNCTIONS_HPP_
